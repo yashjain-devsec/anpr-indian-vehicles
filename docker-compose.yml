@@ -1,0 +1,30 @@
+# Usage:
+#   docker compose build    # downloads YOLO26-M weights into the image if ./weights is empty
+#   SOURCE=/data/input/traffic.mp4 docker compose up            # file in ./input
+#   SOURCE=rtsp://user:pass@cam/stream OUTPUT= docker compose up -d   # live stream, counts only
+# Results (annotated video, events CSV, summary JSON) land in ./runs.
+services:
+  vehicle-counter:
+    build: .
+    image: vehicle-counter:latest
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - ./input:/data/input:ro
+      - ./runs:/app/runs
+      - ./configs:/app/configs:ro # edit lines/thresholds without rebuilding
+      # Custom / fine-tuned weights without rebuilding: uncomment, put the .pt/.engine in ./weights
+      # (this hides the weights baked into the image) and point model.weights in the config at it.
+      # - ./weights:/app/weights:ro
+    command:
+      - --source=${SOURCE:-/data/input/video.mp4}
+      - --config=${CONFIG:-configs/default.yaml}
+      - --output=${OUTPUT-runs/output.mp4}
+      - --h264
+    restart: ${RESTART:-no} # set RESTART=unless-stopped for a long-running stream service
+    stop_grace_period: 60s # time to finalize the video and summary on `docker compose stop`

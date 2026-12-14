@@ -1,0 +1,8 @@
+runs/
+input/
+docs/
+**/__pycache__/
+.pytest_cache/
+*.engine
+*.mp4
+.git/

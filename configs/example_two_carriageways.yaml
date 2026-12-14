@@ -1,0 +1,12 @@
+# Example: rear-view overpass camera, two carriageways both driving away from the camera (up the frame).
+model:
+  classes: [car, motorcycle, bus, truck]  # unset keys fall back to vehicle_counter/config.py DEFAULTS
+lines:
+  - name: Left
+    start: [0.33, 0.52]
+    end: [0.68, 0.52]
+    labels: {in: toward, out: away}
+  - name: Right
+    start: [0.70, 0.52]
+    end: [1.0, 0.52]
+    labels: {in: toward, out: away}

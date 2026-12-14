@@ -1,0 +1,25 @@
+model:
+  weights: weights/yolo26m.pt # COCO-pretrained YOLO26-M; swap for the fine-tuned .pt or a TensorRT .engine
+  classes: [car, motorcycle, bus, truck] # class names to count; null = all model classes
+  conf: 0.1
+  iou: 0.7
+  imgsz: 640
+  device: 0
+  half: true
+
+tracker: configs/bytetrack.yaml
+
+counting:
+  anchor: lower_half_center # lower_half_center (centre of the box's lower half) | bottom_center | center | top_center
+  dead_zone: 4 # px hysteresis band around each line, suppresses jitter double counts
+  count_once: true # a track is counted at most once per line
+  max_track_age: 90 # frames after which an unseen track's state is dropped
+  line_coords: normalized # normalized (0-1, resolution independent) | pixels
+
+# "in" = crossing from the left to the right of the line when looking from start to end.
+# For a horizontal line drawn left -> right, in = moving down the frame.
+lines:
+  - name: L1
+    start: [0.05, 0.6]
+    end: [0.95, 0.6]
+    labels: {in: down, out: up}

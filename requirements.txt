@@ -1,0 +1,6 @@
+ultralytics==8.4.163  # YOLO26 support + built-in ByteTrack (version the code was tested with)
+lap==0.5.14  # linear assignment used by ByteTrack
+opencv-python>=4.8
+numpy
+pyyaml
+pytest

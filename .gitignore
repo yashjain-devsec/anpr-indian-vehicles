@@ -1,0 +1,28 @@
+# model weights / engines (download with scripts/download_weights.py)
+weights/*
+!weights/.gitkeep
+*.pt
+*.engine
+*.onnx
+
+# inputs and outputs
+input/*
+!input/.gitkeep
+runs/*
+!runs/.gitkeep
+*.mp4
+*.avi
+*.mkv
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store

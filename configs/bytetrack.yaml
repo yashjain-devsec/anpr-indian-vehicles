@@ -1,0 +1,9 @@
+# ByteTrack settings for vehicle counting (Ultralytics tracker format).
+# model.conf in default.yaml must be <= track_low_thresh, otherwise the low-score stage never sees boxes.
+tracker_type: bytetrack
+track_high_thresh: 0.25 # first-stage association
+track_low_thresh: 0.1 # second-stage association, recovers partially occluded vehicles
+new_track_thresh: 0.3 # start a new track only above this; reduces spurious IDs
+track_buffer: 30 # frames a lost track is kept (≈1 s at 30 fps) before its ID is retired
+match_thresh: 0.8
+fuse_score: True
